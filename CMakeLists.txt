@@ -515,7 +515,7 @@ if (MATA_INSTALL)
 	include (CMakePackageConfigHelpers)
 
 	install (
-		TARGETS libmata cudd_headers simlib_headers
+		TARGETS libmata simlib_headers
 		EXPORT mataTargets
 		ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
 		LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
