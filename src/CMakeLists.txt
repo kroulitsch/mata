@@ -25,7 +25,7 @@ file (GLOB_RECURSE MATA_HEADERS CONFIGURE_DEPENDS "${PROJECT_SOURCE_DIR}/include
 # Static unless `BUILD_SHARED_LIBS` is on. The third-party objects go into libmata in both cases, so libmata is the only
 #  library to install and export.
 add_library (
-	libmata ${MATA_SOURCES} "${MATA_CONFIG_CC}" $<TARGET_OBJECTS:cudd> $<TARGET_OBJECTS:simlib> $<TARGET_OBJECTS:re2>
+	libmata ${MATA_SOURCES} "${MATA_CONFIG_CC}" $<TARGET_OBJECTS:mata_cudd> $<TARGET_OBJECTS:simlib> $<TARGET_OBJECTS:re2>
 )
 
 # Same spelling for `add_subdirectory()`/`FetchContent` consumers and for `find_package(mata)` ones.
@@ -90,7 +90,7 @@ target_include_directories (
 	#  path outside the install prefix (e.g. a separate Nix `dev` output).
 	PUBLIC $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/include> $<BUILD_INTERFACE:${PROJECT_BINARY_DIR}/include>
 	# we need to add include files from the libraries
-	PRIVATE $<TARGET_PROPERTY:cudd,INTERFACE_INCLUDE_DIRECTORIES>
+	PRIVATE $<TARGET_PROPERTY:mata_cudd,INTERFACE_INCLUDE_DIRECTORIES>
 			$<TARGET_PROPERTY:simlib,INTERFACE_INCLUDE_DIRECTORIES>
 			$<TARGET_PROPERTY:re2,INTERFACE_INCLUDE_DIRECTORIES>
 )

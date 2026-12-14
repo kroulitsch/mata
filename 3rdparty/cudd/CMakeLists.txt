@@ -29,7 +29,7 @@ set(CUDD_VERSION "3.0.0")
 
 configure_file(cudd_config.h.in cudd_config.h @ONLY)
 
-add_library(cudd OBJECT
+add_library(mata_cudd OBJECT
         cplusplus/cuddObj.cc
         include/mata/cudd/cuddObj.hh
         cudd/cuddAddAbs.c
@@ -134,7 +134,7 @@ add_library(cudd OBJECT
         util/util.h
     )
 
-target_compile_features(cudd PUBLIC cxx_std_23)
+target_compile_features(mata_cudd PUBLIC cxx_std_23)
 
 add_library(cudd_headers INTERFACE)
 target_include_directories(cudd_headers
@@ -149,9 +149,9 @@ target_sources(cudd_headers
             ${CMAKE_CURRENT_SOURCE_DIR}/include/mata/cudd/cudd.h
             ${CMAKE_CURRENT_SOURCE_DIR}/include/mata/cudd/cuddObj.hh
 )
-target_link_libraries(cudd PUBLIC cudd_headers)
+target_link_libraries(mata_cudd PUBLIC cudd_headers)
 
-target_include_directories(cudd
+target_include_directories(mata_cudd
     PRIVATE 
         "${CMAKE_CURRENT_SOURCE_DIR}/cudd/"
         "${CMAKE_CURRENT_SOURCE_DIR}/st/"
